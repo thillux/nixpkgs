@@ -3,26 +3,17 @@
   lib,
   stdenv,
   squashfs-tools,
-  libxtst,
-  libxscrnsaver,
-  libxrender,
   libxrandr,
-  libxi,
   libxfixes,
   libxext,
   libxdamage,
   libxcursor,
   libxcomposite,
   libx11,
-  libsm,
-  libice,
-  libxshmfence,
   libxcb,
   alsa-lib,
   makeShellWrapper,
   wrapGAppsHook3,
-  openssl,
-  freetype,
   glib,
   pango,
   cairo,
@@ -32,21 +23,15 @@
   cups,
   nspr,
   nss_latest,
-  libpng,
-  libnotify,
-  libgcrypt,
+  libsecret,
   systemdLibs,
-  fontconfig,
   dbus,
   expat,
   ffmpeg_7-headless,
-  curlWithGnuTls,
   zlib,
-  zenity,
   at-spi2-atk,
   at-spi2-core,
   libpulseaudio,
-  libdrm,
   libgbm,
   libxkbcommon,
   pname,
@@ -73,12 +58,9 @@ let
     atk
     cairo
     cups
-    curlWithGnuTls
     dbus
     expat
     ffmpeg_7-headless # Requires libavcodec < 62
-    fontconfig
-    freetype
     gdk-pixbuf
     glib
     gtk3
@@ -87,11 +69,7 @@ let
     libayatana-appindicator
     ayatana-ido
     libdbusmenu
-    libdrm
-    libgcrypt
     libGL
-    libnotify
-    libpng
     libpulseaudio
     libva
     libxkbcommon
@@ -101,8 +79,6 @@ let
     pciutils
     stdenv.cc.cc
     systemdLibs
-    libice
-    libsm
     libx11
     libxcb
     libxcomposite
@@ -110,12 +86,7 @@ let
     libxdamage
     libxext
     libxfixes
-    libxi
     libxrandr
-    libxrender
-    libxscrnsaver
-    libxshmfence
-    libxtst
     zlib
   ];
 in
@@ -199,10 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Work around Spotify referring to a specific minor version of
     # OpenSSL.
 
-    ln -s ${lib.getLib openssl}/lib/libssl.so $libdir/libssl.so.1.0.0
-    ln -s ${lib.getLib openssl}/lib/libcrypto.so $libdir/libcrypto.so.1.0.0
     ln -s ${nspr.out}/lib/libnspr4.so $libdir/libnspr4.so
-    ln -s ${nspr.out}/lib/libplc4.so $libdir/libplc4.so
 
     ln -s ${ffmpeg_7-headless.lib}/lib/libavcodec.so* $libdir
     ln -s ${ffmpeg_7-headless.lib}/lib/libavformat.so* $libdir
@@ -243,7 +211,6 @@ stdenv.mkDerivation (finalAttrs: {
         ''
       } \
       --prefix LD_LIBRARY_PATH : "$librarypath" \
-      --prefix PATH : "${zenity}/bin" \
       --run 'if [[ "''${NIXOS_OZONE_WL:-default}" == "1" ]]; then unset DISPLAY; fi'
 
     runHook postFixup
