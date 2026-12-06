@@ -15,7 +15,7 @@
   perl,
   pkg-config,
   systemdLibs,
-  openssl,
+  openssl_3_5,
   bzip2,
   lz4,
   zlib,
@@ -85,7 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (withMySQL && lib.versionOlder version "2.4") fake_mysql_config;
 
   buildInputs = [
-    openssl
+    # test certificates in lib-ssl-iostream need to be
+    # regenerated with SAN set for upgrade to OpenSSL 4.x
+    openssl_3_5
     bzip2
     lz4
     zlib
